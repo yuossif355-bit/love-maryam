@@ -3,247 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سنة جديدة يا مريم 🎆</title>
+<title>نتيجة 2027 — لمريم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg1:#0b1026; --bg2:#1a1240; --gold:#ffd166; --rose:#ff7eb6; --ice:#a9d6ff; --text:#f4f1ff;
+    --wall:#0f4c4a;
+    --wall-deep:#082f2e;
+    --paper:#f6f1e7;
+    --paper-shade:#e8e0d0;
+    --red:#c8312f;
+    --red-deep:#9d2423;
+    --ink:#232323;
+    --muted:#6f685b;
+    --gold:#e9b44c;
+    --kufi:'Reem Kufi',sans-serif;
+    --ruqaa:'Aref Ruqaa',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{min-height:100%}
+  html{-webkit-text-size-adjust:100%}
   body{
-    font-family:'Cairo',sans-serif; color:var(--text);
-    background:radial-gradient(ellipse at top,var(--bg2) 0%,var(--bg1) 60%,#04060f 100%) fixed;
-    overflow-x:hidden; -webkit-tap-highlight-color:transparent;
+    min-height:100svh;
+    font-family:var(--ruqaa);
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%,#17615e 0%,transparent 70%),
+      linear-gradient(var(--wall),var(--wall-deep)) fixed;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
   }
-  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-  main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 60px;text-align:center}
+  #bits{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
-  .year{
-    font-family:'Amiri',serif;font-weight:700;font-size:clamp(64px,22vw,110px);line-height:1;
-    background:linear-gradient(180deg,#fff3c4,var(--gold) 55%,#e08a1e);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 18px rgba(255,209,102,.45));
-    margin-top:14px;
+  .wall{max-width:440px;margin:0 auto;padding:46px 18px 56px;position:relative}
+  .nail{
+    position:absolute;top:18px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ddd,#777 70%);
+    box-shadow:0 3px 5px rgba(0,0,0,.45);
   }
-  .kicker{color:var(--ice);letter-spacing:.08em;font-size:14px;font-weight:600}
-  h1{font-family:'Amiri',serif;font-size:clamp(30px,9vw,44px);margin:6px 0 4px;color:#fff;text-shadow:0 0 18px rgba(255,126,182,.6)}
-  .sub{opacity:.85;font-size:15px;line-height:1.8;margin-bottom:20px}
 
-  .count{display:flex;gap:10px;justify-content:center;margin:18px 0 26px;direction:ltr}
-  .box{
-    flex:1;max-width:100px;padding:12px 4px;border-radius:16px;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,209,102,.28);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  /* ---- the calendar pad ---- */
+  .pad{position:relative;filter:drop-shadow(0 22px 26px rgba(0,0,0,.38))}
+  .sheet{
+    background:var(--paper);
+    border-radius:4px;
+    position:relative;
   }
-  .box b{display:block;font-size:28px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
-  .box span{font-size:12px;opacity:.8}
+  .sheet-top{
+    height:58px;background:var(--red);border-radius:4px 4px 0 0;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    box-shadow:inset 0 -6px 0 var(--red-deep);
+  }
+  .hole{width:13px;height:13px;border-radius:50%;background:var(--wall-deep);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+  .head{
+    padding:22px 24px 26px;text-align:center;
+    background:
+      repeating-linear-gradient(0deg,transparent 0 31px,rgba(0,0,0,.03) 31px 32px);
+  }
+  .month{font-family:var(--kufi);font-weight:700;font-size:26px;color:var(--red)}
+  .day{
+    font-family:var(--kufi);font-weight:700;
+    font-size:clamp(150px,52vw,210px);line-height:1.02;letter-spacing:-.02em;color:var(--ink);
+  }
+  .yr{font-family:var(--kufi);font-weight:500;font-size:30px;letter-spacing:.3em;color:var(--muted);margin-top:-4px}
+  .line{
+    margin-top:14px;min-height:30px;font-size:20px;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .line b{font-family:var(--kufi);color:var(--red);font-size:24px;margin:0 6px}
 
-  /* envelope */
-  .env-wrap{margin:10px auto 8px;display:flex;justify-content:center}
-  .envelope{
-    position:relative;width:240px;height:160px;cursor:pointer;
-    background:linear-gradient(160deg,#ff9ec8,#e0568f);border-radius:10px;
-    box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 30px rgba(255,126,182,.35);
-    transition:transform .3s;animation:float 3s ease-in-out infinite;
+  /* front sheet lies exactly over the head of the back sheet */
+  .front{
+    position:absolute;top:0;right:0;left:0;z-index:3;cursor:pointer;
+    transform-origin:50% 0;
+    transition:transform .85s cubic-bezier(.5,0,.9,.4),opacity .25s ease .6s;
+    border:0;padding:0;font:inherit;color:inherit;text-align:inherit;display:block;width:100%;
   }
-  .envelope:active{transform:scale(.96)}
-  .envelope::before{ /* flap */
-    content:"";position:absolute;top:0;left:0;right:0;height:90px;
-    background:linear-gradient(160deg,#ffb3d3,#d34a85);
-    clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;
-    transform-origin:top;transition:transform .6s;
+  .front:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  .front.torn{transform:translate(-26px,125%) rotate(-9deg);opacity:0;pointer-events:none}
+  .front .curl{
+    position:absolute;bottom:0;left:0;width:46px;height:46px;
+    background:linear-gradient(135deg,var(--paper-shade) 50%,transparent 50%);
+    border-bottom-left-radius:4px;
   }
-  .envelope.open::before{transform:rotateX(180deg)}
-  .seal{
-    position:absolute;top:62px;left:50%;transform:translateX(-50%);
-    width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#e0a21e);
-    display:grid;place-items:center;font-size:22px;box-shadow:0 4px 10px rgba(0,0,0,.4);z-index:2;transition:opacity .3s;
-  }
-  .envelope.open .seal{opacity:0}
-  .hint{font-size:13px;opacity:.75;margin-top:14px}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-  /* letter */
-  .letter{
-    display:none;margin:22px 0 6px;text-align:right;
-    padding:24px 22px;border-radius:22px;
-    background:rgba(20,14,50,.62);border:1px solid rgba(255,209,102,.3);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 24px 50px rgba(0,0,0,.5);
-    animation:rise .7s ease both;
-  }
-  .letter.show{display:block}
-  .letter h2{font-family:'Amiri',serif;color:var(--gold);font-size:26px;margin-bottom:10px}
-  #typed{font-family:'Amiri',serif;font-size:19px;line-height:2.05;white-space:pre-wrap;min-height:120px}
-  .sig{margin-top:14px;font-family:'Amiri',serif;color:var(--rose);font-size:20px;text-align:left}
-  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  /* ---- the 2027 sheet and the letter ---- */
+  .back{z-index:1}
+  .letter{display:none;padding:2px 26px 30px}
+  .back.open .letter{display:block}
+  .letter .to{font-family:var(--kufi);font-weight:700;font-size:26px;color:var(--red);margin-bottom:8px}
+  .letter p{font-size:22px;line-height:2.15;margin-bottom:10px;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+  .letter p.in{opacity:1;transform:none}
+  .sig{font-size:26px;font-weight:700;color:var(--red-deep);text-align:left;margin-top:6px}
 
-  /* wishes */
-  .wishes{display:none;margin-top:26px}
-  .wishes.show{display:block;animation:rise .7s ease both}
-  .wishes h3{font-family:'Amiri',serif;font-size:24px;color:var(--ice);margin-bottom:12px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .wish{
-    padding:16px 10px;border-radius:16px;font-size:14.5px;line-height:1.7;cursor:pointer;
-    background:rgba(255,255,255,.06);border:1px solid rgba(169,214,255,.25);
-    transition:transform .2s,background .2s;
+  .stamps{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:14px 22px;margin:24px 0 4px;opacity:0;transition:opacity 1s ease}
+  .stamps.in{opacity:1}
+  .stamp{
+    width:92px;height:92px;border-radius:50%;
+    border:3px solid var(--red);outline:2px solid var(--red);outline-offset:-9px;
+    color:var(--red);font-family:var(--kufi);font-weight:700;font-size:17px;line-height:1.35;
+    display:grid;place-items:center;text-align:center;padding:12px;
+    opacity:.88;
   }
-  .wish:active{transform:scale(.96);background:rgba(255,126,182,.18)}
-  .wish i{display:block;font-style:normal;font-size:26px;margin-bottom:4px}
+  .stamp:nth-child(1){transform:rotate(-7deg)}
+  .stamp:nth-child(2){transform:rotate(5deg)}
+  .stamp:nth-child(3){transform:rotate(-3deg)}
+  .stamp:nth-child(4){transform:rotate(8deg)}
 
-  .btn{
-    margin-top:26px;display:inline-flex;gap:8px;align-items:center;justify-content:center;
-    padding:14px 28px;border:0;border-radius:999px;cursor:pointer;
-    font:800 16px 'Cairo',sans-serif;color:#2a1600;
-    background:linear-gradient(135deg,#ffe08a,#ffb13d);
-    box-shadow:0 10px 26px rgba(255,177,61,.4);transition:transform .15s;
+  .again{
+    display:none;margin:22px auto 0;padding:11px 22px;border-radius:999px;border:2px solid var(--paper);
+    background:transparent;color:var(--paper);font:700 18px var(--ruqaa);cursor:pointer;
   }
-  .btn:active{transform:scale(.95)}
-  footer{margin-top:34px;font-size:13px;opacity:.65}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .again.show{display:block}
+  .again:hover{background:rgba(246,241,231,.12)}
+  .again:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  .foot{text-align:center;color:rgba(246,241,231,.7);font-size:17px;margin-top:28px}
+
+  @media (prefers-reduced-motion:reduce){
+    .front{transition:opacity .2s}
+    .front.torn{transform:none}
+    .letter p,.stamps{transition:none}
+  }
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
+<canvas id="bits" aria-hidden="true"></canvas>
 
-<main>
-  <div class="kicker">✨ على أعتاب سنة جديدة ✨</div>
-  <div class="year">2027</div>
-  <h1>يا مريم يا أحلى أخت</h1>
-  <p class="sub">في رسالة صغيرة ليكي من قلبي، افتحيها 💌</p>
+<div class="wall">
+  <div class="nail"></div>
 
-  <div class="count" id="count" aria-live="off">
-    <div class="box"><b id="s">00</b><span>ثانية</span></div>
-    <div class="box"><b id="m">00</b><span>دقيقة</span></div>
-    <div class="box"><b id="h">00</b><span>ساعة</span></div>
-    <div class="box"><b id="d">00</b><span>يوم</span></div>
+  <div class="pad">
+    <!-- 2027: the sheet underneath -->
+    <div class="sheet back" id="back">
+      <div class="sheet-top"><span class="hole"></span><span class="hole"></span><span class="hole"></span></div>
+      <div class="head">
+        <div class="month">يناير</div>
+        <div class="day">١</div>
+        <div class="yr">٢٠٢٧</div>
+        <div class="line">سنة جديدة، أولها عندك</div>
+      </div>
+      <div class="letter" id="letter">
+        <div class="to">يا مريم،</div>
+        <p>كل سنة وانتي طيبة.</p>
+        <p>السنة دي بتخلص، وأنا حابب أقولك حاجة يمكن مقولتهاش كتير: وجودك في حياتي نعمة. انتي زي أختي بالظبط؛ بتفرحي لفرحي، وبتسندي لما أحتاج، وضحكتك بتخلي أي يوم تقيل يبقى أخف.</p>
+        <p>أتمنى لك سنة كلها خير؛ تحققي فيها كل اللي نفسك فيه، وربنا يرزقك راحة بال متفارقش قلبك.</p>
+        <p>ومهما الأيام شالت، أنا جنبك دايمًا.</p>
+        <div class="sig">أخوكي يوسف</div>
+        <div class="stamps" id="stamps">
+          <div class="stamp">ضحكة<br>تدوم</div>
+          <div class="stamp">صحة<br>وعافية</div>
+          <div class="stamp">نجاح<br>وتوفيق</div>
+          <div class="stamp">راحة<br>بال</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026: the last sheet on top -->
+    <button class="sheet front" id="front" type="button" aria-label="اقطعي آخر ورقة من ٢٠٢٦">
+      <div class="sheet-top"><span class="hole"></span><span class="hole"></span><span class="hole"></span></div>
+      <div class="head">
+        <div class="month">ديسمبر</div>
+        <div class="day">٣١</div>
+        <div class="yr">٢٠٢٦</div>
+        <div class="line" id="left">المسي الورقة لتقطعيها</div>
+      </div>
+      <span class="curl"></span>
+    </button>
   </div>
 
-  <div class="env-wrap">
-    <div class="envelope" id="env" role="button" tabindex="0" aria-label="افتحي الرسالة">
-      <div class="seal">💖</div>
-    </div>
-  </div>
-  <p class="hint" id="hint">اضغطي على الظرف</p>
-
-  <section class="letter" id="letter">
-    <h2>إلى مريم 🤍</h2>
-    <p id="typed"></p>
-    <div class="sig">أخوكي يوسف</div>
-  </section>
-
-  <section class="wishes" id="wishes">
-    <h3>أمنياتي ليكي في 2027</h3>
-    <div class="grid">
-      <div class="wish"><i>😊</i>ضحكة مبتتطفيش<br>طول السنة</div>
-      <div class="wish"><i>🌟</i>كل حلم ليكي<br>يبقى حقيقة</div>
-      <div class="wish"><i>🛡️</i>صحة وسلامة<br>وراحة بال</div>
-      <div class="wish"><i>🎓</i>نجاح وتوفيق<br>في كل خطوة</div>
-    </div>
-    <button class="btn" id="boom">🎆 ألعاب نارية</button>
-  </section>
-
-  <footer>بحبك يا مريم، وكل سنة وانتي طيبة 🌙</footer>
-</main>
+  <button class="again" id="again" type="button">رجّعي الورقة</button>
+  <p class="foot">كل سنة وانتي طيبة يا مريم</p>
+</div>
 
 <script>
 (function(){
-  /* ---------- countdown to Jan 1, 2027 (local time) ---------- */
-  var target = new Date(2027,0,1,0,0,0).getTime();
-  var el = {s:document.getElementById('s'),m:document.getElementById('m'),h:document.getElementById('h'),d:document.getElementById('d')};
-  function pad(n){return String(n).padStart(2,'0')}
-  function tick(){
-    var diff = target - Date.now();
-    if(diff <= 0){
-      document.getElementById('count').innerHTML =
-        '<div class="box" style="max-width:none"><b style="font-size:22px">🎉 كل سنة وانتي طيبة يا مريم 🎉</b></div>';
-      return false;
-    }
-    el.d.textContent = pad(Math.floor(diff/864e5));
-    el.h.textContent = pad(Math.floor(diff/36e5)%24);
-    el.m.textContent = pad(Math.floor(diff/6e4)%60);
-    el.s.textContent = pad(Math.floor(diff/1e3)%60);
-    return true;
-  }
-  if(tick()){ var iv=setInterval(function(){ if(!tick()){clearInterval(iv); burst(3);} },1000); }
+  var front=document.getElementById('front'), back=document.getElementById('back'),
+      left=document.getElementById('left'), again=document.getElementById('again'),
+      stamps=document.getElementById('stamps'),
+      paras=document.querySelectorAll('#letter p'),
+      reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      fmt=new Intl.NumberFormat('ar-EG'), timers=[], torn=false;
 
-  /* ---------- canvas: stars + fireworks ---------- */
-  var cv=document.getElementById('fx'), cx=cv.getContext('2d'), W,H,dpr=Math.min(window.devicePixelRatio||1,2);
-  var stars=[], parts=[];
-  function resize(){
-    W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-    stars=[];for(var i=0;i<70;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.28,v:.01+Math.random()*.02});
-  }
-  addEventListener('resize',resize);resize();
+  /* days left until Jan 1, 2027 (device time) */
+  var target=new Date(2027,0,1,0,0,0).getTime();
+  var days=Math.ceil((target-Date.now())/864e5);
+  if(days>1){ left.innerHTML='فاضل <b>'+fmt.format(days)+'</b> يوم على ٢٠٢٧'; }
+  else if(days===1){ left.innerHTML='فاضل <b>يوم</b> واحد على ٢٠٢٧'; }
+  else { left.textContent='السنة الجديدة وصلت، اقطعي الورقة'; }
 
-  var colors=['#ffd166','#ff7eb6','#a9d6ff','#b8f2c9','#ffffff','#ff9e6d'];
-  function firework(x,y){
-    var c=colors[Math.floor(Math.random()*colors.length)], n=46;
-    for(var i=0;i<n;i++){
-      var a=i/n*6.283, sp=1.5+Math.random()*3.2;
-      parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:c});
+  /* paper bits */
+  var cv=document.getElementById('bits'), cx=cv.getContext('2d'), W,H,dpr=Math.min(devicePixelRatio||1,2), bits=[], running=false;
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  addEventListener('resize',size);size();
+  var pal=['#c8312f','#e9b44c','#f6f1e7','#3fa39d','#ffffff'];
+  function confetti(){
+    if(reduce)return;
+    for(var i=0;i<90;i++){
+      bits.push({x:W/2+(Math.random()-.5)*W*.5,y:H*.3,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,
+        w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,
+        c:pal[Math.floor(Math.random()*pal.length)],life:1});
     }
+    if(!running){running=true;requestAnimationFrame(loop)}
   }
-  function burst(k){
-    for(var i=0;i<k;i++) setTimeout(function(){firework(W*(.15+Math.random()*.7),H*(.15+Math.random()*.4))},i*350);
-  }
-  function frame(t){
+  function loop(){
     cx.clearRect(0,0,W,H);
-    for(var i=0;i<stars.length;i++){
-      var s=stars[i];s.p+=s.v;
-      cx.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));
-      cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+    for(var i=bits.length-1;i>=0;i--){
+      var b=bits[i];b.x+=b.vx;b.y+=b.vy;b.vy+=.28;b.vx*=.985;b.r+=b.vr;b.life-=.008;
+      if(b.life<=0||b.y>H+20){bits.splice(i,1);continue}
+      cx.save();cx.globalAlpha=Math.min(1,b.life*2);cx.translate(b.x,b.y);cx.rotate(b.r);
+      cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);cx.restore();
     }
-    for(var j=parts.length-1;j>=0;j--){
-      var p=parts[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life-=.012;
-      if(p.life<=0){parts.splice(j,1);continue}
-      cx.globalAlpha=p.life;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.2*p.life+.4,0,6.283);cx.fill();
-    }
-    cx.globalAlpha=1;requestAnimationFrame(frame);
+    if(bits.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,W,H)}
   }
-  requestAnimationFrame(frame);
 
-  /* ---------- envelope + typewriter ---------- */
-  var msg =
-"كل سنة وانتي طيبة يا مريم 🌙\n\n"+
-"السنة دي بتخلص، وأنا حابب أقولك حاجة يمكن مقولتهاش كتير: وجودك في حياتي نعمة. "+
-"انتي مش بس صاحبة، انتي زي أختي بالظبط؛ بتفرحي لفرحي، وبتسندي وقت ما أحتاج، "+
-"وبضحكتك بتخلي أي يوم تقيل يبقى أخف.\n\n"+
-"أتمنى ليكي سنة جديدة كلها خير؛ تحققي فيها كل اللي نفسك فيه، "+
-"وربنا يرزقك فرحة تملا قلبك وراحة بال متفارقش بالك، "+
-"ويحميكي ويحفظك ويفضل دايمًا يوسّع طريقك.\n\n"+
-"ومهما الأيام شالت، أنا دايمًا جنبك. 🤍";
+  function clearTimers(){while(timers.length)clearTimeout(timers.pop())}
 
-  var env=document.getElementById('env'), letter=document.getElementById('letter'),
-      typed=document.getElementById('typed'), wishes=document.getElementById('wishes'),
-      hint=document.getElementById('hint'), opened=false;
-
-  function openEnv(){
-    if(opened)return; opened=true;
-    env.classList.add('open'); hint.style.display='none';
-    burst(2);
-    setTimeout(function(){
-      letter.classList.add('show');
-      letter.scrollIntoView({behavior:'smooth',block:'center'});
-      var i=0;
-      (function type(){
-        typed.textContent=msg.slice(0,++i);
-        if(i<msg.length) setTimeout(type, msg[i-1]==='\n'?260:34);
-        else { wishes.classList.add('show'); burst(3); }
-      })();
-    },650);
+  function tear(){
+    if(torn)return; torn=true;
+    front.classList.add('torn');
+    front.setAttribute('aria-hidden','true');
+    front.tabIndex=-1;
+    confetti();
+    back.classList.add('open');
+    paras.forEach(function(p,i){ timers.push(setTimeout(function(){p.classList.add('in')}, reduce?0:900+i*1100)); });
+    timers.push(setTimeout(function(){stamps.classList.add('in');again.classList.add('show')}, reduce?0:900+paras.length*1100));
+    timers.push(setTimeout(function(){ document.getElementById('letter').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}) }, 700));
   }
-  env.addEventListener('click',openEnv);
-  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
 
-  document.getElementById('boom').addEventListener('click',function(){burst(6)});
-  document.querySelectorAll('.wish').forEach(function(w){
-    w.addEventListener('click',function(e){firework(e.clientX||W/2,e.clientY||H/2)});
-  });
-  addEventListener('pointerdown',function(e){ if(opened) firework(e.clientX,e.clientY) });
+  function reset(){
+    clearTimers(); torn=false;
+    paras.forEach(function(p){p.classList.remove('in')});
+    stamps.classList.remove('in'); again.classList.remove('show');
+    back.classList.remove('open');
+    front.classList.remove('torn'); front.removeAttribute('aria-hidden'); front.tabIndex=0;
+    scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  }
+
+  front.addEventListener('click',tear);
+  again.addEventListener('click',reset);
 })();
 </script>
 </body>
