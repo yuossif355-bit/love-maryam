@@ -3,245 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نتيجة 2027 — لمريم</title>
+<title>سنة جديدة يا مريم 🌸</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --wall:#0f4c4a;
-    --wall-deep:#082f2e;
-    --paper:#f6f1e7;
-    --paper-shade:#e8e0d0;
-    --red:#c8312f;
-    --red-deep:#9d2423;
-    --ink:#232323;
-    --muted:#6f685b;
-    --gold:#e9b44c;
-    --kufi:'Reem Kufi',sans-serif;
-    --ruqaa:'Aref Ruqaa',serif;
+    --blush:#ffe9f2; --lilac:#ece4ff; --peach:#ffe5da;
+    --pink:#ff6fa8; --pink-d:#e4437f; --rose:#ffb3d1; --violet:#a98bff; --mint:#bdf0dc; --butter:#fff1b8;
+    --plum:#5b2a4c; --soft:#8a5a7a; --white:#fffafc;
+    --ui:'Baloo Bhaijaan 2',sans-serif; --hand:'Aref Ruqaa',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
   body{
-    min-height:100svh;
-    font-family:var(--ruqaa);
-    color:var(--ink);
+    min-height:100svh; font-family:var(--ui); color:var(--plum);
     background:
-      radial-gradient(ellipse 80% 60% at 50% 0%,#17615e 0%,transparent 70%),
-      linear-gradient(var(--wall),var(--wall-deep)) fixed;
-    overflow-x:hidden;
-    -webkit-tap-highlight-color:transparent;
+      radial-gradient(circle at 12% 8%,#ffd3e6 0,transparent 38%),
+      radial-gradient(circle at 90% 22%,#dccfff 0,transparent 40%),
+      radial-gradient(circle at 20% 92%,#ffe1cf 0,transparent 42%),
+      linear-gradient(160deg,var(--blush),var(--lilac)) fixed;
+    overflow-x:hidden; -webkit-tap-highlight-color:transparent;
   }
-  #bits{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-
-  .wall{max-width:440px;margin:0 auto;padding:46px 18px 56px;position:relative}
-  .nail{
-    position:absolute;top:18px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#ddd,#777 70%);
-    box-shadow:0 3px 5px rgba(0,0,0,.45);
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+  .floaters{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .floaters span{
+    position:absolute;bottom:-40px;font-size:22px;opacity:.55;
+    animation:drift linear infinite;
   }
-
-  /* ---- the calendar pad ---- */
-  .pad{position:relative;filter:drop-shadow(0 22px 26px rgba(0,0,0,.38))}
-  .sheet{
-    background:var(--paper);
-    border-radius:4px;
-    position:relative;
-  }
-  .sheet-top{
-    height:58px;background:var(--red);border-radius:4px 4px 0 0;
-    display:flex;align-items:center;justify-content:center;gap:18px;
-    box-shadow:inset 0 -6px 0 var(--red-deep);
-  }
-  .hole{width:13px;height:13px;border-radius:50%;background:var(--wall-deep);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
-  .head{
-    padding:22px 24px 26px;text-align:center;
-    background:
-      repeating-linear-gradient(0deg,transparent 0 31px,rgba(0,0,0,.03) 31px 32px);
-  }
-  .month{font-family:var(--kufi);font-weight:700;font-size:26px;color:var(--red)}
-  .day{
-    font-family:var(--kufi);font-weight:700;
-    font-size:clamp(150px,52vw,210px);line-height:1.02;letter-spacing:-.02em;color:var(--ink);
-  }
-  .yr{font-family:var(--kufi);font-weight:500;font-size:30px;letter-spacing:.3em;color:var(--muted);margin-top:-4px}
-  .line{
-    margin-top:14px;min-height:30px;font-size:20px;color:var(--muted);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .line b{font-family:var(--kufi);color:var(--red);font-size:24px;margin:0 6px}
-
-  /* front sheet lies exactly over the head of the back sheet */
-  .front{
-    position:absolute;top:0;right:0;left:0;z-index:3;cursor:pointer;
-    transform-origin:50% 0;
-    transition:transform .85s cubic-bezier(.5,0,.9,.4),opacity .25s ease .6s;
-    border:0;padding:0;font:inherit;color:inherit;text-align:inherit;display:block;width:100%;
-  }
-  .front:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-  .front.torn{transform:translate(-26px,125%) rotate(-9deg);opacity:0;pointer-events:none}
-  .front .curl{
-    position:absolute;bottom:0;left:0;width:46px;height:46px;
-    background:linear-gradient(135deg,var(--paper-shade) 50%,transparent 50%);
-    border-bottom-left-radius:4px;
+  @keyframes drift{
+    0%{transform:translateY(0) rotate(0);opacity:0}
+    10%{opacity:.6}
+    100%{transform:translateY(-110vh) rotate(25deg);opacity:0}
   }
 
-  /* ---- the 2027 sheet and the letter ---- */
-  .back{z-index:1}
-  .letter{display:none;padding:2px 26px 30px}
-  .back.open .letter{display:block}
-  .letter .to{font-family:var(--kufi);font-weight:700;font-size:26px;color:var(--red);margin-bottom:8px}
-  .letter p{font-size:22px;line-height:2.15;margin-bottom:10px;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
-  .letter p.in{opacity:1;transform:none}
-  .sig{font-size:26px;font-weight:700;color:var(--red-deep);text-align:left;margin-top:6px}
+  main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:30px 18px 56px;text-align:center}
 
-  .stamps{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:14px 22px;margin:24px 0 4px;opacity:0;transition:opacity 1s ease}
-  .stamps.in{opacity:1}
-  .stamp{
-    width:92px;height:92px;border-radius:50%;
-    border:3px solid var(--red);outline:2px solid var(--red);outline-offset:-9px;
-    color:var(--red);font-family:var(--kufi);font-weight:700;font-size:17px;line-height:1.35;
-    display:grid;place-items:center;text-align:center;padding:12px;
-    opacity:.88;
+  .bow{font-size:44px;display:block;animation:wiggle 3s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .hello{font-weight:600;color:var(--soft);font-size:17px;margin-top:2px}
+  .year{
+    font-weight:800;font-size:clamp(76px,26vw,120px);line-height:1.05;
+    background:linear-gradient(135deg,var(--pink),var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 0 rgba(255,255,255,.9));
   }
-  .stamp:nth-child(1){transform:rotate(-7deg)}
-  .stamp:nth-child(2){transform:rotate(5deg)}
-  .stamp:nth-child(3){transform:rotate(-3deg)}
-  .stamp:nth-child(4){transform:rotate(8deg)}
+  h1{font-weight:800;font-size:clamp(26px,7.5vw,34px);color:var(--pink-d);margin-top:-4px}
+  .sub{font-size:17px;color:var(--soft);margin:6px 0 18px}
 
-  .again{
-    display:none;margin:22px auto 0;padding:11px 22px;border-radius:999px;border:2px solid var(--paper);
-    background:transparent;color:var(--paper);font:700 18px var(--ruqaa);cursor:pointer;
+  .count{display:flex;gap:10px;justify-content:center;margin:0 0 26px;direction:ltr}
+  .box{
+    flex:1;max-width:92px;padding:10px 2px 8px;border-radius:22px;background:var(--white);
+    border:2.5px solid var(--rose);box-shadow:0 5px 0 var(--rose);
   }
-  .again.show{display:block}
-  .again:hover{background:rgba(246,241,231,.12)}
-  .again:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .box:nth-child(2){border-color:#c9b6ff;box-shadow:0 5px 0 #c9b6ff}
+  .box:nth-child(3){border-color:#ffc7ad;box-shadow:0 5px 0 #ffc7ad}
+  .box:nth-child(4){border-color:#9fe3c8;box-shadow:0 5px 0 #9fe3c8}
+  .box b{display:block;font-size:30px;font-weight:800;color:var(--pink-d);line-height:1.2;font-variant-numeric:tabular-nums}
+  .box span{font-size:13px;color:var(--soft)}
+  .done{max-width:none!important;font-size:22px;font-weight:800;color:var(--pink-d);padding:14px}
 
-  .foot{text-align:center;color:rgba(246,241,231,.7);font-size:17px;margin-top:28px}
-
-  @media (prefers-reduced-motion:reduce){
-    .front{transition:opacity .2s}
-    .front.torn{transform:none}
-    .letter p,.stamps{transition:none}
+  /* envelope */
+  .env-wrap{display:flex;justify-content:center;margin-top:6px}
+  .envelope{
+    position:relative;width:250px;height:168px;cursor:pointer;border-radius:16px;
+    background:linear-gradient(160deg,#ffc2dc,#ff8fbd);
+    box-shadow:0 8px 0 #f06a9f,0 22px 30px rgba(228,67,127,.28);
+    animation:bob 2.8s ease-in-out infinite;transition:transform .2s;
   }
+  .envelope:active{transform:scale(.95)}
+  .envelope::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:100px;border-radius:16px 16px 0 0;
+    background:linear-gradient(160deg,#ffd6e8,#ff9cc6);
+    clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,opacity .5s;
+  }
+  .envelope.open::before{transform:rotateX(180deg) scaleY(.4);opacity:0}
+  .envelope::after{ /* polka dots */
+    content:"";position:absolute;inset:0;border-radius:16px;opacity:.5;
+    background:radial-gradient(circle,#fff 2.5px,transparent 3px) 0 0/22px 22px;
+    clip-path:polygon(0 100%,0 45%,50% 78%,100% 45%,100% 100%);
+  }
+  .seal{
+    position:absolute;top:66px;left:50%;margin-left:-26px;width:52px;height:52px;z-index:2;
+    border-radius:50%;display:grid;place-items:center;font-size:26px;
+    background:radial-gradient(circle at 35% 30%,#fff,#ffd5e6);box-shadow:0 4px 0 #f06a9f;transition:opacity .3s;
+  }
+  .envelope.open .seal{opacity:0}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .hint{margin-top:22px;font-size:16px;color:var(--soft)}
+
+  /* letter */
+  .letter{
+    display:none;position:relative;margin:34px 0 4px;padding:30px 22px 24px;border-radius:28px;text-align:right;
+    background:var(--white);border:2.5px dashed var(--rose);box-shadow:0 10px 0 #ffd0e3,0 24px 40px rgba(228,67,127,.18);
+  }
+  .letter.show{display:block;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+  .letter::before{ /* washi tape */
+    content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;transform:rotate(-3deg);
+    background:repeating-linear-gradient(45deg,#ffd6e8 0 10px,#fff 10px 20px);opacity:.95;border-radius:4px;
+    box-shadow:0 2px 4px rgba(0,0,0,.08);
+  }
+  .letter h2{font-weight:800;font-size:26px;color:var(--pink-d);margin-bottom:6px}
+  #typed{font-family:var(--hand);font-size:21px;line-height:2.1;white-space:pre-wrap;min-height:110px}
+  .sig{margin-top:10px;font-family:var(--hand);font-weight:700;font-size:24px;color:var(--violet);text-align:left}
+  @keyframes pop{from{opacity:0;transform:scale(.9) translateY(18px)}to{opacity:1;transform:none}}
+
+  /* wishes */
+  .wishes{display:none;margin-top:30px}
+  .wishes.show{display:block;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+  .wishes h3{font-weight:800;font-size:23px;color:var(--pink-d);margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .wish{
+    padding:18px 10px 14px;border-radius:24px;font-size:16px;line-height:1.55;cursor:pointer;font-weight:600;
+    border:2.5px solid transparent;transition:transform .15s;user-select:none;
+  }
+  .wish:active{transform:scale(.94) rotate(-2deg)}
+  .wish i{display:block;font-style:normal;font-size:34px;margin-bottom:4px}
+  .w1{background:#ffe0ee;border-color:#ffb3d1;box-shadow:0 5px 0 #ffb3d1}
+  .w2{background:#e9e0ff;border-color:#c9b6ff;box-shadow:0 5px 0 #c9b6ff}
+  .w3{background:#fff1c7;border-color:#ffd978;box-shadow:0 5px 0 #ffd978}
+  .w4{background:#d9f6ea;border-color:#9fe3c8;box-shadow:0 5px 0 #9fe3c8}
+
+  .btn{
+    margin-top:30px;padding:14px 30px;border:0;border-radius:999px;cursor:pointer;
+    font:800 18px var(--ui);color:#fff;background:linear-gradient(135deg,#ff7eb3,#b58bff);
+    box-shadow:0 6px 0 #d4558f;transition:transform .12s,box-shadow .12s;
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #d4558f}
+  .btn:focus-visible,.envelope:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+  footer{margin-top:34px;font-size:16px;color:var(--soft)}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.floaters{display:none}}
 </style>
 </head>
 <body>
-<canvas id="bits" aria-hidden="true"></canvas>
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-<div class="wall">
-  <div class="nail"></div>
+<main>
+  <span class="bow">🎀</span>
+  <div class="hello">يا حبيبتي يا مريم</div>
+  <div class="year">٢٠٢٧</div>
+  <h1>سنة جديدة حلوة عليكي 🌸</h1>
+  <p class="sub">في رسالة صغيرة ليكي جوه الظرف 💌</p>
 
-  <div class="pad">
-    <!-- 2027: the sheet underneath -->
-    <div class="sheet back" id="back">
-      <div class="sheet-top"><span class="hole"></span><span class="hole"></span><span class="hole"></span></div>
-      <div class="head">
-        <div class="month">يناير</div>
-        <div class="day">١</div>
-        <div class="yr">٢٠٢٧</div>
-        <div class="line">سنة جديدة، أولها عندك</div>
-      </div>
-      <div class="letter" id="letter">
-        <div class="to">يا مريم،</div>
-        <p>كل سنة وانتي طيبة.</p>
-        <p>السنة دي بتخلص، وأنا حابب أقولك حاجة يمكن مقولتهاش كتير: وجودك في حياتي نعمة. انتي زي أختي بالظبط؛ بتفرحي لفرحي، وبتسندي لما أحتاج، وضحكتك بتخلي أي يوم تقيل يبقى أخف.</p>
-        <p>أتمنى لك سنة كلها خير؛ تحققي فيها كل اللي نفسك فيه، وربنا يرزقك راحة بال متفارقش قلبك.</p>
-        <p>ومهما الأيام شالت، أنا جنبك دايمًا.</p>
-        <div class="sig">أخوكي يوسف</div>
-        <div class="stamps" id="stamps">
-          <div class="stamp">ضحكة<br>تدوم</div>
-          <div class="stamp">صحة<br>وعافية</div>
-          <div class="stamp">نجاح<br>وتوفيق</div>
-          <div class="stamp">راحة<br>بال</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2026: the last sheet on top -->
-    <button class="sheet front" id="front" type="button" aria-label="اقطعي آخر ورقة من ٢٠٢٦">
-      <div class="sheet-top"><span class="hole"></span><span class="hole"></span><span class="hole"></span></div>
-      <div class="head">
-        <div class="month">ديسمبر</div>
-        <div class="day">٣١</div>
-        <div class="yr">٢٠٢٦</div>
-        <div class="line" id="left">المسي الورقة لتقطعيها</div>
-      </div>
-      <span class="curl"></span>
-    </button>
+  <div class="count" id="count">
+    <div class="box"><b id="s">٠٠</b><span>ثانية</span></div>
+    <div class="box"><b id="m">٠٠</b><span>دقيقة</span></div>
+    <div class="box"><b id="h">٠٠</b><span>ساعة</span></div>
+    <div class="box"><b id="d">٠٠</b><span>يوم</span></div>
   </div>
 
-  <button class="again" id="again" type="button">رجّعي الورقة</button>
-  <p class="foot">كل سنة وانتي طيبة يا مريم</p>
-</div>
+  <div class="env-wrap">
+    <div class="envelope" id="env" role="button" tabindex="0" aria-label="افتحي الرسالة"><div class="seal">💗</div></div>
+  </div>
+  <p class="hint" id="hint">المسي الظرف عشان تفتحيه</p>
+
+  <section class="letter" id="letter">
+    <h2>إلى مريم 🤍</h2>
+    <p id="typed"></p>
+    <div class="sig">أخوكي يوسف</div>
+  </section>
+
+  <section class="wishes" id="wishes">
+    <h3>أمنياتي ليكي في ٢٠٢٧ ✨</h3>
+    <div class="grid">
+      <div class="wish w1"><i>😊</i>ضحكة مبتتطفيش<br>طول السنة</div>
+      <div class="wish w2"><i>🌟</i>كل حلم ليكي<br>يبقى حقيقة</div>
+      <div class="wish w3"><i>🧸</i>صحة وسلامة<br>وراحة بال</div>
+      <div class="wish w4"><i>🎓</i>نجاح وتوفيق<br>في كل خطوة</div>
+    </div>
+    <button class="btn" id="boom" type="button">🎆 ألعاب نارية</button>
+  </section>
+
+  <footer>بحبك يا مريم، وكل سنة وانتي طيبة 🌷</footer>
+</main>
 
 <script>
 (function(){
-  var front=document.getElementById('front'), back=document.getElementById('back'),
-      left=document.getElementById('left'), again=document.getElementById('again'),
-      stamps=document.getElementById('stamps'),
-      paras=document.querySelectorAll('#letter p'),
-      reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
-      fmt=new Intl.NumberFormat('ar-EG'), timers=[], torn=false;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt=new Intl.NumberFormat('ar-EG',{minimumIntegerDigits:2});
 
-  /* days left until Jan 1, 2027 (device time) */
+  /* floating hearts & flowers */
+  var fl=document.getElementById('floaters'), em=['💗','🌸','✨','💖','🦋','🌷','⭐'];
+  for(var i=0;i<14;i++){
+    var s=document.createElement('span');
+    s.textContent=em[i%em.length];
+    s.style.left=(Math.random()*96)+'%';
+    s.style.fontSize=(16+Math.random()*16)+'px';
+    s.style.animationDuration=(12+Math.random()*12)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    fl.appendChild(s);
+  }
+
+  /* countdown to Jan 1, 2027 (device time) */
   var target=new Date(2027,0,1,0,0,0).getTime();
-  var days=Math.ceil((target-Date.now())/864e5);
-  if(days>1){ left.innerHTML='فاضل <b>'+fmt.format(days)+'</b> يوم على ٢٠٢٧'; }
-  else if(days===1){ left.innerHTML='فاضل <b>يوم</b> واحد على ٢٠٢٧'; }
-  else { left.textContent='السنة الجديدة وصلت، اقطعي الورقة'; }
+  var el={s:document.getElementById('s'),m:document.getElementById('m'),h:document.getElementById('h'),d:document.getElementById('d')};
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){
+      document.getElementById('count').innerHTML='<div class="box done">🎉 كل سنة وانتي طيبة يا مريم 🎉</div>';
+      return false;
+    }
+    el.d.textContent=fmt.format(Math.floor(diff/864e5));
+    el.h.textContent=fmt.format(Math.floor(diff/36e5)%24);
+    el.m.textContent=fmt.format(Math.floor(diff/6e4)%60);
+    el.s.textContent=fmt.format(Math.floor(diff/1e3)%60);
+    return true;
+  }
+  if(tick()){var iv=setInterval(function(){if(!tick()){clearInterval(iv);burst(3)}},1000)}
 
-  /* paper bits */
-  var cv=document.getElementById('bits'), cx=cv.getContext('2d'), W,H,dpr=Math.min(devicePixelRatio||1,2), bits=[], running=false;
+  /* canvas: fireworks + hearts */
+  var cv=document.getElementById('fx'),cx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),parts=[],run=false;
   function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
   addEventListener('resize',size);size();
-  var pal=['#c8312f','#e9b44c','#f6f1e7','#3fa39d','#ffffff'];
-  function confetti(){
+  var cols=['#ff6fa8','#b58bff','#ffb36b','#5ed6a6','#ffd23f','#ff9ccb'];
+  function go(){if(!run){run=true;requestAnimationFrame(frame)}}
+  function firework(x,y){
     if(reduce)return;
-    for(var i=0;i<90;i++){
-      bits.push({x:W/2+(Math.random()-.5)*W*.5,y:H*.3,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,
-        w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,
-        c:pal[Math.floor(Math.random()*pal.length)],life:1});
+    var c=cols[Math.floor(Math.random()*cols.length)],n=44;
+    for(var i=0;i<n;i++){
+      var a=i/n*6.283,sp=1.6+Math.random()*3.2;
+      parts.push({k:'d',x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:c});
     }
-    if(!running){running=true;requestAnimationFrame(loop)}
+    go();
   }
-  function loop(){
+  function hearts(x,y){
+    if(reduce)return;
+    for(var i=0;i<9;i++){
+      parts.push({k:'h',x:x,y:y,vx:(Math.random()-.5)*4,vy:-1.5-Math.random()*3,life:1,sz:14+Math.random()*12,
+        t:['💗','💖','🌸','✨'][Math.floor(Math.random()*4)]});
+    }
+    go();
+  }
+  function burst(k){for(var i=0;i<k;i++)setTimeout(function(){firework(W*(.15+Math.random()*.7),H*(.15+Math.random()*.4))},i*340)}
+  function frame(){
     cx.clearRect(0,0,W,H);
-    for(var i=bits.length-1;i>=0;i--){
-      var b=bits[i];b.x+=b.vx;b.y+=b.vy;b.vy+=.28;b.vx*=.985;b.r+=b.vr;b.life-=.008;
-      if(b.life<=0||b.y>H+20){bits.splice(i,1);continue}
-      cx.save();cx.globalAlpha=Math.min(1,b.life*2);cx.translate(b.x,b.y);cx.rotate(b.r);
-      cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);cx.restore();
+    for(var j=parts.length-1;j>=0;j--){
+      var p=parts[j];p.x+=p.vx;p.y+=p.vy;
+      if(p.k==='d'){p.vy+=.035;p.vx*=.985;p.life-=.012}else{p.vy+=.02;p.life-=.012}
+      if(p.life<=0){parts.splice(j,1);continue}
+      cx.globalAlpha=Math.min(1,p.life*1.6);
+      if(p.k==='d'){cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.6*p.life+.5,0,6.283);cx.fill()}
+      else{cx.font=p.sz+'px serif';cx.fillText(p.t,p.x,p.y)}
     }
-    if(bits.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,W,H)}
+    cx.globalAlpha=1;
+    if(parts.length)requestAnimationFrame(frame);else{run=false;cx.clearRect(0,0,W,H)}
   }
 
-  function clearTimers(){while(timers.length)clearTimeout(timers.pop())}
+  /* envelope + typewriter */
+  var msg=
+"كل سنة وانتي طيبة يا مريم 🌙\n\n"+
+"السنة دي بتخلص، وأنا حابب أقولك حاجة يمكن مقولتهاش كتير: وجودك في حياتي نعمة. "+
+"انتي زي أختي بالظبط؛ بتفرحي لفرحي، وبتسندي لما أحتاج، "+
+"وضحكتك بتخلي أي يوم تقيل يبقى أخف.\n\n"+
+"أتمنى لك سنة جديدة كلها خير؛ تحققي فيها كل اللي نفسك فيه، "+
+"وربنا يرزقك فرحة تملا قلبك وراحة بال متفارقش بالك، "+
+"ويحميكي ويحفظك.\n\n"+
+"ومهما الأيام شالت، أنا جنبك دايمًا. 🤍";
 
-  function tear(){
-    if(torn)return; torn=true;
-    front.classList.add('torn');
-    front.setAttribute('aria-hidden','true');
-    front.tabIndex=-1;
-    confetti();
-    back.classList.add('open');
-    paras.forEach(function(p,i){ timers.push(setTimeout(function(){p.classList.add('in')}, reduce?0:900+i*1100)); });
-    timers.push(setTimeout(function(){stamps.classList.add('in');again.classList.add('show')}, reduce?0:900+paras.length*1100));
-    timers.push(setTimeout(function(){ document.getElementById('letter').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}) }, 700));
+  var env=document.getElementById('env'),letter=document.getElementById('letter'),typed=document.getElementById('typed'),
+      wishes=document.getElementById('wishes'),hint=document.getElementById('hint'),opened=false;
+
+  function openEnv(){
+    if(opened)return;opened=true;
+    env.classList.add('open');hint.style.display='none';
+    burst(2);
+    setTimeout(function(){
+      letter.classList.add('show');
+      letter.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+      if(reduce){typed.textContent=msg;wishes.classList.add('show');return}
+      var i=0;
+      (function type(){
+        typed.textContent=msg.slice(0,++i);
+        if(i<msg.length)setTimeout(type,msg.charAt(i-1)==='\n'?240:32);
+        else{wishes.classList.add('show');burst(3)}
+      })();
+    },650);
   }
+  env.addEventListener('click',openEnv);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
 
-  function reset(){
-    clearTimers(); torn=false;
-    paras.forEach(function(p){p.classList.remove('in')});
-    stamps.classList.remove('in'); again.classList.remove('show');
-    back.classList.remove('open');
-    front.classList.remove('torn'); front.removeAttribute('aria-hidden'); front.tabIndex=0;
-    scrollTo({top:0,behavior:reduce?'auto':'smooth'});
-  }
-
-  front.addEventListener('click',tear);
-  again.addEventListener('click',reset);
+  document.getElementById('boom').addEventListener('click',function(){burst(6)});
+  document.querySelectorAll('.wish').forEach(function(w){
+    w.addEventListener('click',function(e){hearts(e.clientX,e.clientY)});
+  });
 })();
 </script>
 </body>
